@@ -1,0 +1,29 @@
+CREATE TABLE domains (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT UNIQUE NOT NULL
+);
+
+CREATE TABLE courses (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  domain_id INTEGER NOT NULL,
+  name TEXT NOT NULL,
+  FOREIGN KEY(domain_id) REFERENCES domains(id)
+);
+
+CREATE TABLE topics (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  course_id INTEGER NOT NULL,
+  name TEXT NOT NULL,
+  FOREIGN KEY(course_id) REFERENCES courses(id)
+);
+
+CREATE TABLE questions (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  topic_id INTEGER NOT NULL,
+  difficulty INTEGER NOT NULL,
+  prompt TEXT NOT NULL,
+  options_json TEXT NOT NULL,
+  answer_index INTEGER NOT NULL,
+  explanation TEXT NOT NULL,
+  FOREIGN KEY(topic_id) REFERENCES topics(id)
+);
